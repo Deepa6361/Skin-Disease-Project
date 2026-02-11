@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import os
 import shutil
 from sklearn.model_selection import train_test_split
@@ -30,3 +31,19 @@ for category in categories:
 
 print("✅ Milestone 1 Officially Complete!")
 print(f"Data is split and ready in the '{base_dir}' folder.")
+=======
+import os
+import shutil
+
+# This script moves all images from 'part_1' and 'part_2' into one single 'all_images' folder
+base_path = 'Skin_Disease_Project/archive'
+dest_path = 'Skin_Disease_Project/all_images'
+os.makedirs(dest_path, exist_ok=True)
+
+for part in ['HAM10000_images_part_1', 'HAM10000_images_part_2']:
+    full_part_path = os.path.join(base_path, part)
+    for file_name in os.listdir(full_part_path):
+        shutil.move(os.path.join(full_part_path, file_name), dest_path)
+
+print(f"✅ All images successfully merged into {dest_path}")
+>>>>>>> ac87847 (completed milestone 1 and added documentation)
